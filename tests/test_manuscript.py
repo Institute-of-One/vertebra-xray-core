@@ -76,3 +76,38 @@ def test_every_reference_is_cited_and_numbered_consecutively() -> None:
 
     assert not cited - set(listed), f"cited but not listed: {sorted(cited - set(listed))}"
     assert not set(listed) - cited, f"listed but never cited: {sorted(set(listed) - cited)}"
+
+
+@pytest.mark.skipif(not MANUSCRIPT.exists(), reason="manuscript not in this checkout")
+def test_every_figure_and_table_is_cited_in_the_text() -> None:
+    """Each numbered figure and table is called out somewhere in the body.
+
+    The QIMS editorial office returned this manuscript after submission because
+    Figure 4 and Table 3 appeared in the caption lists and nowhere in the text.
+    A reference that is listed and never cited was already checked; a figure was
+    not, which is the same defect in a different list.
+    """
+    text = MANUSCRIPT.read_text(encoding="utf-8")
+    body, _, tail = text.partition("## Figures")
+    assert tail, "no figure list"
+
+    for kind, heading in (("Figure", "## Figures"), ("Table", "## Tables")):
+        listing = text.partition(heading)[2]
+        listing = re.split(r"^## ", listing, maxsplit=1, flags=re.MULTILINE)[0]
+        numbered = [int(n) for n in re.findall(r"^(\d+)\. ", listing, re.MULTILINE)]
+        assert numbered == list(range(1, len(numbered) + 1)), (
+            f"the {kind.lower()} list is not consecutive: {numbered}")
+
+        # A callout may be bare ("Figure 6."), parenthesised ("(Figure 5)"), or carry a
+        # panel letter ("Figure 2a"); none of those forms may be the caption list itself.
+        cited = {int(n) for n in re.findall(rf"\b{kind} (\d+)[a-z]?\b", body)}
+        missing = sorted(set(numbered) - cited)
+        assert not missing, f"{kind}s listed but never cited in the text: {missing}"
+
+        first = [int(m.group(1)) for m in re.finditer(rf"\b{kind} (\d+)[a-z]?\b", body)]
+        order: list[int] = []
+        for number in first:
+            if number not in order:
+                order.append(number)
+        assert order == sorted(order), (
+            f"{kind}s are first mentioned out of order: {order}")

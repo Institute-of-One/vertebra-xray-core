@@ -252,9 +252,9 @@ held by the source collection: its retrospective evaluation was approved by
 the local institutional review board with written informed consent waived
 under Proposal 27/19 S-SR, and the scans were anonymised and defaced before
 release (16). The work conformed to the Declaration of Helsinki as revised in
-2013. No image from the collection is reproduced here; the figures other than
-Figure 3 are rendered from phantoms, and Figure 3 plots measurements rather
-than images.
+2013. No image from the collection is reproduced here: the one figure derived from
+it plots measurements rather than images, and every other figure is rendered
+from phantoms.
 
 ---
 
@@ -343,7 +343,7 @@ coronal angle; in none was the coronal angle the larger.
 | *plan d'élection* (centroid plane) | 19.75 | 33.65 | 45.55 |
 | dihedral angle between endplates | 18.78 | 33.55 | 45.53 |
 
-Degrees, per curve. The three three-dimensional definitions agree to within
+Degrees, per curve. Table 3. The three three-dimensional definitions agree to within
 1.0° at the median, so the conclusion does not depend on which is chosen. The
 centroid plane is tilted a median of 5.2° (maximum 28.9°) from vertical, which
 places it outside the family a rotating radiograph can realise and explains
@@ -352,7 +352,7 @@ the seven curves in which its angle exceeded the vertical-plane maximum.
 Figure 3.
 
 **The ratio is not the finding.** The plane of maximum curvature lies a median
-of 53.6° from coronal (90th percentile 76.1°), and over the same level pairs
+of 53.6° from coronal (90th percentile 76.1°) (Figure 4), and over the same level pairs
 the sagittal angle has a median of 15.60° against the coronal 9.53°. In a
 spine that is nearly straight coronally and normally kyphotic sagittally, the
 maximising plane rotates towards the sagittal and reports the kyphosis, so a
