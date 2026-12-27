@@ -14,7 +14,7 @@ identical code and are therefore directly comparable.
 
 from __future__ import annotations
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 
 from . import cobb, cobb3d, geometry, labeling, nomenclature, phantom, spine3d, uncertainty
 from .cobb import CobbResult, Curve, cobb_angles

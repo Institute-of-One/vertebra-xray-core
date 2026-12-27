@@ -215,34 +215,33 @@ closed form, so that measured values can be compared with the values put in
 rather than with another measurement. End-vertebra tilts are chained rather
 than superposed, and tilt ramps are linear so curvature is piecewise constant, after the piecewise-circular description of normal sagittal alignment (13).
 
-**What the simulated orientations cover.** Two different sweeps are used and
-they are not interchangeable. The exactness of the inverse solve, with axial
-rotation supplied, was checked on a 51 × 51 grid of coronal and sagittal
-tilts spanning ±40° in each, 2,601 orientations in all. Every sweep that
-reports a bias instead draws the three angles jointly and independently from
-uniform distributions — coronal tilt ±35°, sagittal tilt ±30°, axial rotation
-±30° — so each draw carries coronal, sagittal and axial deformity at the same
-time rather than one at a time. The coronal range is per vertebra, and a Cobb
-angle is the sum of the tilts of its two end vertebrae, so ±35° spans curves
-to about 70°; the axial range reaches the apical rotation of a severe
-adolescent idiopathic curve. The draws are uniform rather than drawn from a
-scoliosis population, which means the reported medians are medians over that
-range and not over patients.
+Two different sweeps are used and they are not interchangeable. The exactness
+of the inverse solve, with axial rotation supplied, was checked on a 51 × 51
+grid of coronal and sagittal tilts spanning ±40° in each, 2,601 orientations
+in all. Every sweep that reports a bias instead draws the three angles jointly
+and independently from uniform distributions — coronal tilt ±35°, sagittal
+tilt ±30°, axial rotation ±30° — so each draw carries coronal, sagittal and
+axial deformity at the same time rather than one at a time. The coronal range
+is per vertebra, and a Cobb angle is the sum of the tilts of its two end
+vertebrae, so ±35° spans curves to about 70°; the axial range reaches the
+apical rotation of a severe adolescent idiopathic curve. The draws are uniform
+rather than drawn from a scoliosis population, which means the reported
+medians are medians over that range and not over patients.
 
-**How landmark error was injected.** Three questions about error are kept
-apart because they have different answers. The first perturbs one vertebra's
-landmarks and reports the error in that vertebra's endplate normal. The
-second perturbs every landmark of both end vertebrae at once — four corners
-and two pedicles on each — and reports the error in the angle *between* the
-two endplates, which is the quantity a clinician reads; this is the sweep of
-section 3.10. Perturbations are independent and isotropic by default, which
-is the conservative assumption: a displacement common to both ends of a chord
-cancels exactly in that chord's tilt, so correlated error is less damaging
-than independent error, and section 3.10 reports how the result moves as the
-shared fraction is raised from none to all. The third holds the landmarks
-exact and makes the assumed pedicle geometry wrong instead, either
-symmetrically (section 3.4) or with the two pedicles displaced asymmetrically
-about the midline while a symmetric table is assumed (section 3.9).
+Three questions about error are kept apart because they have different
+answers. The first perturbs one vertebra's landmarks and reports the error in
+that vertebra's endplate normal. The second perturbs every landmark of both
+end vertebrae at once — four corners and two pedicles on each — and reports
+the error in the angle *between* the two endplates, which is the quantity a
+clinician reads; this is the sweep of section 3.10. Perturbations are
+independent and isotropic by default, which is the conservative assumption: a
+displacement common to both ends of a chord cancels exactly in that chord's
+tilt, so correlated error is less damaging than independent error, and section
+3.10 reports how the result moves as the shared fraction is raised from none
+to all. The third holds the landmarks exact and makes the assumed pedicle
+geometry wrong instead, either symmetrically (section 3.4) or with the two
+pedicles displaced asymmetrically about the midline while a symmetric table is
+assumed (section 3.9).
 
 ### 2.6 A rendered phantom radiograph
 
@@ -270,18 +269,18 @@ vertebral labels and segmentation masks. Extracting orientation from a mask is
 not trivial and required three decisions, each invisible on a box phantom and
 decisive on real vertebrae:
 
-1. **The body is separated from the posterior elements by thickness, not
-   direction.** A morphological opening by a 6 mm ball removes pedicles,
+1. The body is separated from the posterior elements by thickness, not
+   direction. A morphological opening by a 6 mm ball removes pedicles,
    laminae and processes and restores the body. Cutting along the
    antero-posterior axis at the pedicle narrowing instead leaves the
    transverse processes attached, giving body widths of 71–90 mm against a
    true 30–50.
-2. **The in-plane orientation cannot come from the body's principal axes.** A
+2. The in-plane orientation cannot come from the body's principal axes. A
    thoracic body is as deep as it is wide (width/depth 0.8–1.3 in this
    cohort), so those moments are degenerate and the recovered axial rotation
    flips by 90° between neighbours: a median of 27° of apparent rotation on
    supine computed tomography (CT). The posterior elements resolve it.
-3. **Nor can the endplate normal.** The two smaller moments of a lumbar body
+3. Nor can the endplate normal. The two smaller moments of a lumbar body
    differ by under 20%. Planes were fitted to the opened body's superior and
    inferior surfaces instead.
 
@@ -291,15 +290,14 @@ dimensions and segmental angles flagged 2 of 30 scans, both at the cranial
 edge of the field of view, and those two were the only scans where the
 reconstruction was not exact.
 
-**Searching the collection for a larger curve.** The cohort is the 2019
-training release, whose largest coronal curve is 26.2°. To find whether any
-public VerSe scan carries a larger one, all six releases — 2019 and 2020,
-training, validation and test — were passed through this identical pipeline,
-which reproduces the cohort funnel exactly on the training release before going
-on to the others. Only segmentation masks and centroid files were read, no
-computed tomography. The one spine the search returned is presented in section
-3.7 on its own and pooled into nothing: no median, percentile, table or figure
-statistic anywhere in this paper includes it.
+The cohort is the 2019 training release, whose largest coronal curve is 26.2°.
+To find whether any public VerSe scan carries a larger one, all six releases —
+2019 and 2020, training, validation and test — were passed through this
+identical pipeline, which reproduces the cohort funnel exactly on the training
+release before going on to the others. Only segmentation masks and centroid
+files were read, no computed tomography. The one spine the search returned is
+presented in section 3.7 on its own and pooled into nothing: no median,
+percentile, table or figure statistic anywhere in this paper includes it.
 
 ### 2.8 Where the landmarks sit: material corners or the body's outline
 
@@ -372,21 +370,21 @@ present: median 3.8°, 90th percentile 10.5°, maximum 26.4°.
 The cohort is that release alone. The spine presented in section 3.7 is not
 part of it and enters none of the aggregates below.
 
-**How a curve was identified.** The spine was decomposed from its own tilt
-profile, not from a threshold on any single angle. The mid-body tilt of every
-vertebra was computed in the frontal projection; its turning points divide the
-spine into runs of one curvature sense; a run whose total tilt change was
-under 5° was absorbed into its neighbour rather than reported; and each
-surviving run was reported as one curve, its angle taken between the superior
-endplate of the upper end vertebra and the inferior endplate of the lower one,
-as the Scoliosis Research Society defines it. "Structural" is used here in
-this geometric sense only — a run of consistent curvature of at least 5°,
-delimited by the vertebrae where the tilt reverses. It does not carry the
-clinical meaning of a curve that fails to correct on side-bending, which no
-supine computed tomography can establish. Of the 70 curves so identified, 38
-measured under 10°, which is below the threshold at which scoliosis is
-diagnosed at all: this is a general and fracture collection, and most of what
-it contains is ordinary spinal alignment rather than deformity.
+The spine was decomposed from its own tilt profile, not from a threshold on
+any single angle. The mid-body tilt of every vertebra was computed in the
+frontal projection; its turning points divide the spine into runs of one
+curvature sense; a run whose total tilt change was under 5° was absorbed into
+its neighbour rather than reported; and each surviving run was reported as one
+curve, its angle taken between the superior endplate of the upper end vertebra
+and the inferior endplate of the lower one, as the Scoliosis Research Society
+defines it. "Structural" is used here in this geometric sense only — a run of
+consistent curvature of at least 5°, delimited by the vertebrae where the tilt
+reverses. It does not carry the clinical meaning of a curve that fails to
+correct on side-bending, which no supine computed tomography can establish. Of
+the 70 curves so identified, 38 measured under 10°, which is below the
+threshold at which scoliosis is diagnosed at all: this is a general and
+fracture collection, and most of what it contains is ordinary spinal alignment
+rather than deformity.
 
 ### 3.2 Without the pedicles, the measurement is biased
 
@@ -482,12 +480,12 @@ the seven curves in which its angle exceeded the vertical-plane maximum.
 
 Figure 3.
 
-**The ratio is not the finding.** The plane of maximum curvature lies a median
-of 53.6° from coronal (90th percentile 76.1°) (Figure 4), and over the same level pairs
-the sagittal angle has a median of 15.60° against the coronal 9.53°. In a
-spine that is nearly straight coronally and normally kyphotic sagittally, the
-maximising plane rotates towards the sagittal and reports the kyphosis, so a
-three-dimensional angle around twice the coronal one is what the geometry
+The ratio is not the finding. The plane of maximum curvature lies a median of
+53.6° from coronal (90th percentile 76.1°) (Figure 4), and over the same level
+pairs the sagittal angle has a median of 15.60° against the coronal 9.53°. In
+a spine that is nearly straight coronally and normally kyphotic sagittally,
+the maximising plane rotates towards the sagittal and reports the kyphosis, so
+a three-dimensional angle around twice the coronal one is what the geometry
 requires and is not evidence about scoliosis. Stratified by the size of the
 coronal curve, the ratio falls rather than holds:
 
@@ -506,16 +504,15 @@ Medians, degrees. The three curves at or above 20° give ratios of 1.13, 1.25
 and 1.28 individually, and all three are lumbar, with apices at L3, L2 and L4.
 The empty row is what section 3.7 addresses, for one patient and no more.
 
-**Cohort caveat.** VerSe is a general and fracture CT collection, not a
-scoliosis cohort. Of 80 scans, 30 span the thoracolumbar junction contiguously,
-28 pass the dimension check of section 2.7, and 26 carry at least one
-structural curve; the largest coronal curve among them is 26.2° and none
-reaches 30°. What this establishes on real anatomy is the direction of the
-shortfall, and its mechanism — the plane in which the deformity is largest is
-not the plane the measurement is made in, by a wide margin. The magnitude of
-the shortfall in scoliosis is not established here and cannot be from this
-dataset. Section 3.7 presents the one spine in the entire public collection
-that does carry curves above 26.2°.
+VerSe is a general and fracture CT collection, not a scoliosis cohort. Of 80
+scans, 30 span the thoracolumbar junction contiguously, 28 pass the dimension
+check of section 2.7, and 26 carry at least one structural curve; the largest
+coronal curve among them is 26.2° and none reaches 30°. What this establishes
+on real anatomy is the direction of the shortfall, and its mechanism — the
+plane in which the deformity is largest is not the plane the measurement is
+made in, by a wide margin. The magnitude of the shortfall in scoliosis is not
+established here and cannot be from this dataset. Section 3.7 presents the one
+spine in the entire public collection that does carry curves above 26.2°.
 
 ### 3.7 The one spine in the collection above the cohort maximum
 
@@ -563,23 +560,23 @@ coronal reading, its plane leaning 20.3° out of vertical against a cohort
 median of 5.2°, which is not a plane a rotating radiograph can realise at all
 (section 2.4).
 
-**It also moves the levels the curve is measured between.** The end vertebrae
-are not a presentational detail: they are the levels a fusion is planned
-around, so a construction that selects a different pair matters more than one
-that reports a different number between the same pair. Running the Cobb rule
-itself — the most tilted endplate either side of the apex — in the plane of
-maximum curvature rather than in the coronal plane moved the lower end
-vertebra caudally in both of this spine's curves, T4–T10 to T4–T12 and T10–L3
-to T10–L4, raising the angle by 0.9° and 5.3°. Run in the coronal plane the
-same rule returns this spine's own coronal end vertebrae for both curves, so
-the shift belongs to the plane and not to the search. The same comparison over the
-cohort is reported in neither direction, because in a cohort whose
-measurement planes sit a median of 53.6° from coronal the tilt profile being
-searched is dominated by kyphosis, so its turning points are where the
-kyphosis ends and not where the scoliosis does; the question is the right one
-and this collection cannot answer it. One patient settles nothing either. It
-does show that the level selection is a thing the construction can change,
-and so a thing a standing scoliosis series has to be asked about.
+The plane of measurement also moves the levels the curve is measured between.
+The end vertebrae are not a presentational detail: they are the levels a
+fusion is planned around, so a construction that selects a different pair
+matters more than one that reports a different number between the same pair.
+Running the Cobb rule itself — the most tilted endplate either side of the
+apex — in the plane of maximum curvature rather than in the coronal plane
+moved the lower end vertebra caudally in both of this spine's curves, T4–T10
+to T4–T12 and T10–L3 to T10–L4, raising the angle by 0.9° and 5.3°. Run in the
+coronal plane the same rule returns this spine's own coronal end vertebrae for
+both curves, so the shift belongs to the plane and not to the search. The same
+comparison over the cohort is reported in neither direction, because in a
+cohort whose measurement planes sit a median of 53.6° from coronal the tilt
+profile being searched is dominated by kyphosis, so its turning points are
+where the kyphosis ends and not where the scoliosis does; the question is the
+right one and this collection cannot answer it. One patient settles nothing
+either. It does show that the level selection is a thing the construction can
+change, and so a thing a standing scoliosis series has to be asked about.
 
 ### 3.8 Robustness to landmark error
 
@@ -755,74 +752,74 @@ either convention the pedicles remove a bias that is otherwise there.
 
 ### 3.12 Secondary findings
 
-**Cone-beam divergence.** With no axial rotation the chord a reader marks on a
-frontal film lies in a plane of constant depth, so both ends are magnified
-identically and the coronal tilt is exactly invariant (difference < 10⁻¹³ °).
-At 20° of axial rotation the same comparison gives 4.5° (Figure 6). Treating a long film
-as a parallel projection is an identity, not an approximation, until the spine
+With no axial rotation the chord a reader marks on a frontal cone-beam film
+lies in a plane of constant depth, so both ends are magnified identically and
+the coronal tilt is exactly invariant (difference < 10⁻¹³ °). At 20° of axial
+rotation the same comparison gives 4.5° (Figure 6). Treating a long film as a
+parallel projection is an identity, not an approximation, until the spine
 rotates.
 
-**Lateral films under-read kyphosis in scoliosis.** Coronal tilt swings the
-body's antero-posterior axis out of the sagittal plane, so the
-anterior-to-posterior chord is not the sagittal trace of the endplate. On
-phantoms the T1–T12 sagittal angle was under-read by 0.0°, 1.7°, 3.5° and 8.0°
-at main thoracic curves of 0°, 25°, 50° and 75°. Figure 7.
+Lateral films under-read kyphosis in scoliosis. Coronal tilt swings the body's
+antero-posterior axis out of the sagittal plane, so the anterior-to-posterior
+chord is not the sagittal trace of the endplate. On phantoms the T1–T12
+sagittal angle was under-read by 0.0°, 1.7°, 3.5° and 8.0° at main thoracic
+curves of 0°, 25°, 50° and 75°. Figure 7.
 
-**Uncertainty decomposition.** Under corner error the choice of end vertebrae
-contributed none of the variance below 1.5 mm, 6% at 2 mm, a third at 3 mm and
-half at 4 mm. This is a lower bound on the discrete term: independent corner
-jitter is a poor model of how two readers come to disagree about which
-vertebra ends a curve (23). Figure 8.
+The uncertainty decomposes into a continuous and a discrete term. Under corner
+error the choice of end vertebrae contributed none of the variance below 1.5
+mm, 6% at 2 mm, a third at 3 mm and half at 4 mm. This is a lower bound on the
+discrete term: independent corner jitter is a poor model of how two readers
+come to disagree about which vertebra ends a curve (23). Figure 8.
 
 ---
 
 ## 4. Discussion
 
-**What the result means.** The three-dimensional Cobb angle is attractive
-precisely because it can be computed from landmarks an automatic detector
-already produces. That computation, as formulated, asks the data for
-something the data do not contain. The remedy is cheap: two more points, on a
-view already being processed, whose anatomical basis has been used clinically
-since 1969.
+The three-dimensional Cobb angle is attractive precisely because it can be
+computed from landmarks an automatic detector already produces. That
+computation, as formulated, asks the data for something the data do not
+contain. The remedy is cheap: two more points, on a view already being
+processed, whose anatomical basis has been used clinically since 1969.
 
-**Why the specification matters more than the bias.** Reporting that a method
+The specification matters more than the bias, because reporting that a method
 is biased is of limited use unless the fix is actionable. The contribution
 here is the accuracy target — under a millimetre for a 90th-percentile
-residual below a degree — and the finding that pedicle geometry need not be measured per
-patient, which removes what would otherwise be an obstacle to deployment.
+residual below a degree — and the finding that pedicle geometry need not be
+measured per patient, which removes what would otherwise be an obstacle to
+deployment.
 
-**Detectors are not there yet, and it still helps — but less than the
-endplate normal suggests.** At the 2.4–4.3 mm reported for thoracic
-landmarks, the pedicles reduce the median bias on a single endplate normal by
-a factor of four. The thoracic spine is simultaneously where detectors are
-weakest and where the deformity usually is, so that is the row that matters.
-The angle a clinician reads is not one endplate normal but the angle between
-two, measured from landmarks a single detector placed, and section 3.10 shows
-that the advantage is a strong function of accuracy: the bias is removed
-entirely when the landmarks are exact, half the curve-level error goes
-at 1 mm, a third at 2 mm and a sixth at 4 mm, where the detector's own noise
-dominates whatever the pedicles contribute. The
-specification is therefore not a formality. A pipeline that adds pedicle
-landmarks without reaching the accuracy to place them buys little.
+Detectors are not there yet, and it still helps — but less than the endplate
+normal suggests. At the 2.4–4.3 mm reported for thoracic landmarks, the
+pedicles reduce the median bias on a single endplate normal by a factor of
+four. The thoracic spine is simultaneously where detectors are weakest and
+where the deformity usually is, so that is the row that matters. The angle a
+clinician reads is not one endplate normal but the angle between two, measured
+from landmarks a single detector placed, and section 3.10 shows that the
+advantage is a strong function of accuracy: the bias is removed entirely when
+the landmarks are exact, half the curve-level error goes at 1 mm, a third at 2
+mm and a sixth at 4 mm, where the detector's own noise dominates whatever the
+pedicles contribute. The specification is therefore not a formality. A
+pipeline that adds pedicle landmarks without reaching the accuracy to place
+them buys little.
 
-**On the choice of measurement plane.** A three-dimensional Cobb angle needs
-its plane family stated, because the unrestricted maximum is 90° for every
-spine. The vertical-plane family is the physically realisable one. That three
-definitions agree at the median is reassuring for anyone comparing across the
-literature, and the cases where they diverge are those in which the *plan
-d'élection* tilts furthest out of vertical.
+A three-dimensional Cobb angle needs its plane family stated, because the
+unrestricted maximum is 90° for every spine. The vertical-plane family is the
+physically realisable one. That three definitions agree at the median is
+reassuring for anyone comparing across the literature, and the cases where
+they diverge are those in which the *plan d'élection* tilts furthest out of
+vertical.
 
-**What one spine above 26° adds.** It rules out the reading that the shortfall
-of section 3.6 is an artefact of coronally straight spines measured in a plane
-that has swung into the sagittal and is reporting kyphosis: at 39.5° of coronal
-curve, thoracic apex, sagittal angle no larger, the plane still sits 44° from
-coronal. It fixes no magnitude, its own two curves disagreeing more widely than
-the cohort's entire 20–30° band. Standing series from a scoliosis clinic remain
-what the magnitude needs.
+The one spine above 26° rules out the reading that the shortfall of section
+3.6 is an artefact of coronally straight spines measured in a plane that has
+swung into the sagittal and is reporting kyphosis: at 39.5° of coronal curve,
+thoracic apex, sagittal angle no larger, the plane still sits 44° from
+coronal. It fixes no magnitude, its own two curves disagreeing more widely
+than the cohort's entire 20–30° band. Standing series from a scoliosis clinic
+remain what the magnitude needs.
 
 ### 4.1 What this changes for anyone measuring scoliosis
 
-**Measure the pedicles, and say so.** A three-dimensional angle built from
+Measure the pedicles, and say so. A three-dimensional angle built from
 endplate landmarks alone is not a measurement of a rotated spine; it is a
 measurement of a spine assumed not to be rotated, and the assumption fails
 where scoliosis is worst. Anyone specifying, building or buying an automatic
@@ -832,7 +829,7 @@ are on the frontal film already, and the detector is already processing it.
 What the clinician does is unchanged — no extra landmark is placed by hand,
 and no extra view is requested.
 
-**Report the plane family and the landmark convention with the number.** Two
+Report the plane family and the landmark convention with the number. Two
 systems reporting a "three-dimensional Cobb angle" can differ by the whole
 effect studied here if one maximises over vertical planes and the other uses
 the *plan d'élection*, or if one marks material corners and the other the
@@ -840,39 +837,40 @@ body's outline (section 3.11). Neither choice is wrong; leaving it unstated
 makes the numbers incomparable, and this paper's own three definitions agree
 within 1.0° only because they were computed on the same landmarks.
 
-**Complement, not replace.** Every threshold in current practice — the 10°
-at which scoliosis is defined, the 25° at which bracing is usually
-considered, the 45–50° at which surgery is discussed — is written in the
-coronal Cobb angle and validated against outcomes measured in it. Nothing
-here licenses substituting a systematically larger number for it. The
-three-dimensional quantity is an additional descriptor, and the honest claim
-for it is that it is now measurable from the films already taken.
+The three-dimensional angle complements the coronal Cobb angle rather than
+replacing it. Every threshold in current practice — the 10° at which scoliosis
+is defined, the 25° at which bracing is usually considered, the 45–50° at
+which surgery is discussed — is written in the coronal Cobb angle and
+validated against outcomes measured in it. Nothing here licenses substituting
+a systematically larger number for it. The three-dimensional quantity is an
+additional descriptor, and the honest claim for it is that it is now
+measurable from the films already taken.
 
-**What it could support, once validated.** Three uses follow from what the
-construction returns, and each is a study that can now be designed rather
-than a result claimed here. The per-vertebra axial rotation turns the
-Nash-Moe and Perdriolle gradings, which are read by eye in categories, into a
-continuous measurement from the same film. The orientation of the plane of
-maximum deformity distinguishes curves that are indistinguishable coronally,
-which is what a plane-of-election view was invented to show and what an
-oblique radiograph now need not be taken to obtain. And because the
-three-dimensional construction can move the end vertebrae and the neutral
-vertebra, which are what fusion levels are chosen from, the first clinical
-question worth asking is how often it does so and in which direction — a
-question that needs only a standing biplanar series with hand-checked levels,
-and that this paper's measurement layer is what makes answerable.
+Three uses follow from what the construction returns, and each is a study that
+can now be designed rather than a result claimed here. The per-vertebra axial
+rotation turns the Nash-Moe and Perdriolle gradings, which are read by eye in
+categories, into a continuous measurement from the same film. The orientation
+of the plane of maximum deformity distinguishes curves that are
+indistinguishable coronally, which is what a plane-of-election view was
+invented to show and what an oblique radiograph now need not be taken to
+obtain. And because the three-dimensional construction can move the end
+vertebrae and the neutral vertebra, which are what fusion levels are chosen
+from, the first clinical question worth asking is how often it does so and in
+which direction — a question that needs only a standing biplanar series with
+hand-checked levels, and that this paper's measurement layer is what makes
+answerable.
 
-**From supine computed tomography to a standing film.** The identifiability
-result, the pedicle constraint and the accuracy requirement are properties of
-the projection geometry and of vertebral shape, not of posture: a vertebra
-projected from a standing film obeys the same algebra as one projected from a
-supine scan. What posture does change is the distribution of orientations.
-Standing increases lumbar lordosis, usually increases curve magnitude, and
-increases apical axial rotation, so every magnitude derived here from supine
-computed tomography — the 3.8° median rotation, the coronal shortfall of
-section 3.7, the aspect ratios of section 3.11 — should be read as a lower
-bound on what a standing film would show, and the phantom sweeps, which
-prescribe rotation to 30°, are what covers the standing range.
+The identifiability result, the pedicle constraint and the accuracy
+requirement are properties of the projection geometry and of vertebral shape,
+not of posture: a vertebra projected from a standing film obeys the same
+algebra as one projected from a supine scan. What posture does change is the
+distribution of orientations. Standing increases lumbar lordosis, usually
+increases curve magnitude, and increases apical axial rotation, so every
+magnitude derived here from supine computed tomography — the 3.8° median
+rotation, the coronal shortfall of section 3.7, the aspect ratios of section
+3.11 — should be read as a lower bound on what a standing film would show, and
+the phantom sweeps, which prescribe rotation to 30°, are what covers the
+standing range.
 
 ### 4.2 Limitations
 

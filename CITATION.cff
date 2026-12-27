@@ -16,7 +16,7 @@ abstract: >-
   truth, and licence-free phantoms with closed-form angles.
 type: software
 license: MIT
-version: 0.1.0
+version: 0.2.0
 authors:
   - given-names: Shuji
     family-names: Yamamoto
