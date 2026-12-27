@@ -63,12 +63,19 @@ anywhere.
 
 **Article type:** Original Article.
 
-**Title:**
-> Two pedicle landmarks make the three-dimensional Cobb angle identifiable
-> from biplanar radiographs
+**Title:** changed at revision 1, by the author's decision. The portal still
+carries the submitted title, so change the field as well as the files, and say
+so in the reply letter — a referee who sees a different title and no
+explanation reads it as a different paper. The journal states no title length
+limit and sets titles in sentence case, which is why only the first word is
+capitalised (guidelines read 2026-12-27; the page itself says it was updated
+2026-12-09).
+> Three-dimensional Cobb angle estimation from biplanar radiographs:
+> resolving axial rotation using pedicle landmarks
 
-**Running title** (60 characters, at the limit — do not lengthen it):
-> Identifiability of the biplanar three-dimensional Cobb angle
+**Running title** (the journal's limit is 60 characters including spaces;
+this is 57, and `tests/test_submission_ready.py` enforces it):
+> Pedicle landmarks resolve axial rotation in 3D Cobb angle
 
 **Author:** Shuji Yamamoto — sole author, and also the corresponding author.
 
@@ -86,11 +93,17 @@ the affiliation verifiable).
 scoliosis; Cobb angle; biplanar radiography; vertebral rotation; measurement
 uncertainty
 
-**Abstract:** copy from the manuscript. Structured, 435 words against a 450
-ceiling, so it has almost no headroom — if the form reports a different count,
-something was truncated or doubled on paste.
+**Abstract:** copy from the manuscript. Structured, 499 words after revision 1
+against the 500-word ceiling the guidelines state (§2.1, "200-500 words max",
+read 2026-12-27; the 450 figure this kit carried before revision 1 was not in
+the guidelines). It has one word of headroom — if the form reports a different
+count, something was truncated or doubled on paste. Anything added to the
+abstract from here has to be paid for out of the abstract.
 
-**Counts:** main text about 3,100 words; 7 figures; 3 tables; 23 references.
+**Counts:** main text about 8,000 words after revision 1; 8 figures; 11
+tables; 23 references. The revision roughly doubled the main text, almost all
+of it new Methods and Results the referees asked for; QIMS states no main-text
+word limit for an Original Article.
 
 ---
 

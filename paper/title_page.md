@@ -1,6 +1,6 @@
-**Title:** Two pedicle landmarks make the three-dimensional Cobb angle identifiable from biplanar radiographs
+**Title:** Three-dimensional Cobb angle estimation from biplanar radiographs: resolving axial rotation using pedicle landmarks
 
-**Running title:** Identifiability of the biplanar three-dimensional Cobb angle
+**Running title:** Pedicle landmarks resolve axial rotation in 3D Cobb angle
 
 **Article type:** Original Article
 
@@ -53,6 +53,6 @@ Shuji Yamamoto is the sole author and performed all of the following:
 
 **Use of Artificial Intelligence.** A generative AI assistant (Claude, Anthropic) supported software development and drafted portions of this manuscript. All results were produced by executable code in the released repository and were re-run and verified by the author, who takes full responsibility for this work. The AI system is not an author and does not meet authorship criteria.
 
-**Data and Code Availability.** The software is available at https://github.com/Institute-of-One/vertebra-xray-core under the MIT Licence. The version used in this study, v0.1.0, is archived at Zenodo (https://doi.org/10.5281/zenodo.22893478); the concept DOI covering all versions is https://doi.org/10.5281/zenodo.22893477. Five scripts in that repository produce every number and every figure reported here. The VerSe collection is not redistributed; it is read where its authors publish it, and no image from it is reproduced.
+**Data and Code Availability.** The software is available at https://github.com/Institute-of-One/vertebra-xray-core under the MIT Licence. The version used in this study, v0.1.0, is archived at Zenodo (https://doi.org/10.5281/zenodo.22893478); the concept DOI covering all versions is https://doi.org/10.5281/zenodo.22893477. Ten scripts in that repository produce every number and every figure reported here. The VerSe collection is not redistributed; it is read where its authors publish it, and no image from it is reproduced.
 
-**Counts.** Main text approximately 3,100 words, excluding the title page, abstract, references, figure legends and tables; abstract 435 words; 7 figures; 3 tables; 23 references.
+**Counts.** Main text approximately 8,000 words, excluding the title page, abstract, references, figure legends and tables; abstract 499 words; 8 figures; 11 tables; 23 references.

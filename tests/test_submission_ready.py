@@ -118,9 +118,14 @@ def test_the_fields_the_form_limits_are_within_their_limits() -> None:
     count = len([k for k in " ".join(keywords.split()).split(";") if k.strip()])
     assert 3 <= count <= 5, f"{count} keywords, the journal allows 3 to 5"
 
+    # The journal's own rule for an Original Article, read from
+    # https://qims.amegroups.org/pages/view/guidelines-for-authors on
+    # 2026-12-27: "Abstract: Structured (Background, Methods, Results, and
+    # Conclusions), 200-500 words max." The first submission was written to a
+    # 450-word ceiling that is not in the guidelines.
     abstract = text[text.index("**Background.**") : text.index("## 1. Introduction")]
     words = len(re.sub(r"\*\*|---", "", abstract).split())
-    assert words <= 450, f"abstract is {words} words, limit 450"
+    assert 200 <= words <= 500, f"abstract is {words} words, the journal allows 200 to 500"
 
 
 def test_subscripts_are_subscripts_and_filenames_are_not() -> None:

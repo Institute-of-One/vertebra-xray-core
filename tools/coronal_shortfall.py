@@ -10,10 +10,21 @@ coronal angle is unremarkable in a spine that is nearly straight in the
 coronal plane and normally kyphotic in the sagittal one: the plane of maximum
 curvature simply rotates towards the sagittal and reports the kyphosis. The
 question the table has to answer is whether the shortfall survives where the
-coronal curve is large, and in this cohort it is not possible to say, because
-the cohort contains no such curves.
+coronal curve is large, and the cohort cannot answer it, because the cohort
+contains no such curves. One spine outside the cohort does carry them, and is
+reported separately with --only below; two curves in one patient support no
+statistic, so the table is left as the cohort measured it.
 
     python tools/coronal_shortfall.py --root D:/tmp/verse/dataset-verse19training
+
+--only restricts the run to the scans whose subject contains a string, which is
+how the single spine presented in section 3.7 is measured:
+
+    python tools/coronal_shortfall.py \
+        --root D:/tmp/verse/dataset-verse19validation --only sub-verse080
+
+That spine is reported on its own and is not pooled with the cohort above, so
+no table or median in section 3.6 moves when it is added.
 """
 
 from __future__ import annotations
@@ -40,6 +51,8 @@ def _curve_row(model: SpineModel3D, curve) -> dict[str, float]:
     lower = model.endplate_normals[labels.index(curve.lower_label)]
 
     row = {
+        "levels": f"{curve.upper_label}-{curve.lower_label}",
+        "apex": curve.apex_label,
         "coronal": measured.coronal_deg,
         "sagittal": measured.sagittal_deg,
         "pmc": measured.pmc_deg,
@@ -66,13 +79,15 @@ def _curve_row(model: SpineModel3D, curve) -> dict[str, float]:
     return row
 
 
-def gather(root: str) -> tuple[list[dict[str, float]], dict[str, int]]:
+def gather(root: str, only: str | None = None) -> tuple[list[dict[str, float]], dict[str, int]]:
     import nibabel
 
     names = {k: v for k, v in verse.VERSE_LEVELS.items() if k != 25}
     rows: list[dict[str, float]] = []
     funnel = {"found": 0, "read": 0, "covered": 0, "plausible": 0}
     for sample in verse.find_samples(root):
+        if only is not None and only not in sample.subject:
+            continue
         funnel["found"] += 1
         try:
             canonical = nibabel.as_closest_canonical(nibabel.load(str(sample.mask_path)))
@@ -158,17 +173,25 @@ def report(rows: Sequence[dict], funnel: dict[str, int]) -> None:
         print(f"\nevery curve at or above 20 deg (n={len(large)})")
         for r in sorted(large, key=lambda r: -r["coronal"]):
             print(
-                f"  coronal {r['coronal']:6.2f}  3-D {r['pmc']:6.2f}  "
+                f"  {r['subject']}  {r['levels']:>8} (apex {r['apex']})  "
+                f"coronal {r['coronal']:6.2f}  3-D {r['pmc']:6.2f}  "
+                f"election {r['election']:6.2f}  dihedral {r['dihedral']:6.2f}  "
                 f"sagittal {r['sagittal']:6.2f}  plane {r['plane']:5.1f}  "
-                f"ratio {r['pmc'] / r['coronal']:.2f}  {r['subject']}"
+                f"election tilt {r['election_tilt']:5.1f}  "
+                f"ratio {r['pmc'] / r['coronal']:.2f}"
             )
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", required=True, help="an extracted VerSe release")
+    parser.add_argument(
+        "--only",
+        default=None,
+        help="restrict to scans whose subject contains this string, e.g. sub-verse080",
+    )
     args = parser.parse_args()
-    rows, funnel = gather(args.root)
+    rows, funnel = gather(args.root, args.only)
     if not rows:
         raise SystemExit("no usable curves")
     report(rows, funnel)

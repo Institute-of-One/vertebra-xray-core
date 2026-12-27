@@ -18,7 +18,10 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 RUNNING_HEAD_LIMIT = 60
-ABSTRACT_LIMIT = 450
+#: "Abstract: Structured (Background, Methods, Results, and Conclusions),
+#: 200-500 words max." -- guidelines for authors, section 2.1, read
+#: 2026-12-27.
+ABSTRACT_LIMIT = 500
 
 
 def plain(text: str) -> str:

@@ -14,13 +14,106 @@ separate files and are not embedded.
 
 from __future__ import annotations
 
+import re
 import sys
 from pathlib import Path
 
+import docx
 import pypandoc
+from docx.oxml.ns import qn
 
 HERE = Path(__file__).resolve().parent
 TARGETS = ("qims_manuscript", "qims_manuscript_masked", "title_page", "cover_letter")
+
+CAPTION = re.compile(r"^Table \d+\.")
+
+
+def _no_fixed_widths(table) -> None:
+    """Let Word size the columns to their contents.
+
+    Pandoc writes the column widths implied by the dashes in the Markdown
+    pipe table, which has nothing to do with how wide the text actually is.
+    On the normative-pedicle table that squeezed the row labels into a
+    column narrow enough to break "posterior" across two lines as "posteri
+    / or". Clearing the widths and asking for autofit lets Word measure.
+    """
+    tbl_pr = table._tbl.tblPr
+    for layout in tbl_pr.findall(qn("w:tblLayout")):
+        tbl_pr.remove(layout)
+    layout = tbl_pr.makeelement(qn("w:tblLayout"), {qn("w:type"): "autofit"})
+    tbl_pr.append(layout)
+    for width in table._tbl.iter(qn("w:tcW")):
+        width.set(qn("w:w"), "0")
+        width.set(qn("w:type"), "auto")
+    grid = table._tbl.find(qn("w:tblGrid"))
+    if grid is not None:
+        for col in grid.findall(qn("w:gridCol")):
+            col.set(qn("w:w"), "0")
+
+
+def _keep_with_next(paragraph_element) -> None:
+    p_pr = paragraph_element.find(qn("w:pPr"))
+    if p_pr is None:
+        p_pr = paragraph_element.makeelement(qn("w:pPr"), {})
+        paragraph_element.insert(0, p_pr)
+    for tag in ("w:keepNext", "w:keepLines"):
+        if p_pr.find(qn(tag)) is None:
+            p_pr.append(p_pr.makeelement(qn(tag), {}))
+
+
+def _keep_rows_whole(table) -> None:
+    """Keep a table on one page, rather than merely keeping each row whole.
+
+    `cantSplit` stops a single row being torn in half, but Word will still
+    break a table between two rows, which is the defect the journal's own
+    rule names. Marking every paragraph in every row but the last as
+    "keep with next" chains the rows together, so a table that does not fit
+    in what is left of a page moves to the next page entire.
+    """
+    rows = table.rows
+    for row in rows:
+        tr_pr = row._tr.get_or_add_trPr()
+        if tr_pr.find(qn("w:cantSplit")) is None:
+            tr_pr.append(tr_pr.makeelement(qn("w:cantSplit"), {}))
+    for row in rows[:-1]:
+        for paragraph in row._tr.iter(qn("w:p")):
+            _keep_with_next(paragraph)
+    if rows:
+        header = rows[0]._tr.get_or_add_trPr()
+        if header.find(qn("w:tblHeader")) is None:
+            header.append(header.makeelement(qn("w:tblHeader"), {}))
+
+
+def _keep_caption_with_table(document) -> int:
+    """Bind every "Table N." paragraph to what follows it.
+
+    The journal's own layout rule, and the one this repository keeps
+    tripping over, is that a caption must not be separated from its table,
+    and a caption must not itself straddle a page break.
+    """
+    bound = 0
+    body = document.element.body
+    children = list(body)
+    for index, element in enumerate(children):
+        if element.tag != qn("w:p"):
+            continue
+        following = children[index + 1] if index + 1 < len(children) else None
+        text = "".join(element.itertext())
+        if (following is not None and following.tag == qn("w:tbl")) or CAPTION.match(text):
+            _keep_with_next(element)
+            bound += 1
+    return bound
+
+
+def tidy_layout(path: Path) -> tuple[int, int]:
+    """Apply the layout rules pandoc does not know about, in place."""
+    document = docx.Document(str(path))
+    for table in document.tables:
+        _no_fixed_widths(table)
+        _keep_rows_whole(table)
+    bound = _keep_caption_with_table(document)
+    document.save(str(path))
+    return len(document.tables), bound
 
 
 def build(stem: str) -> Path:
@@ -35,6 +128,9 @@ def build(stem: str) -> Path:
         outputfile=str(out),
         extra_args=["--standalone"],
     )
+    tables, bound = tidy_layout(out)
+    if tables:
+        print(f"    {tables} tables made unsplittable, {bound} paragraphs kept with next")
     return out
 
 

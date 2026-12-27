@@ -1,9 +1,16 @@
 """The results figure: what the coronal projection omits, on real spines.
 
-    python tools/make_verse_figure.py --root D:/tmp/verse/dataset-verse19training
+    python tools/make_verse_figure.py --root D:/tmp/verse/dataset-verse19training \
+        --case-root D:/tmp/verse/dataset-verse19validation --case-subject sub-verse080
 
 Recomputes from the segmentations rather than from a summary file, so the
 figure cannot drift away from the numbers in the text.
+
+--case-root and --case-subject add the single spine of section 3.7 to panel (a)
+as open stars. It is drawn and never pooled: every median, percentile and
+histogram in this figure, and every number in section 3.6, is the cohort alone.
+The point of drawing it is that the cohort's coronal axis stops at 26.2 deg and
+a reader cannot otherwise see what happens further out.
 """
 
 from __future__ import annotations
@@ -35,13 +42,15 @@ plt.rcParams.update(
 )
 
 
-def gather(root: str):
+def gather(root: str, only: str | None = None):
     """Per-curve and per-scan measurements from every usable VerSe scan."""
     import nibabel
 
     names = {k: v for k, v in verse.VERSE_LEVELS.items() if k != 25}
     curves, scans = [], []
     for sample in verse.find_samples(root):
+        if only is not None and only not in sample.subject:
+            continue
         try:
             canonical = nibabel.as_closest_canonical(nibabel.load(str(sample.mask_path)))
             mask = np.asarray(canonical.dataobj).astype(np.int16)
@@ -63,6 +72,7 @@ def gather(root: str):
             curves.append(
                 {
                     "subject": sample.subject,
+                    "levels": f"{curve.upper_label}-{curve.lower_label}",
                     "coronal": measured.coronal_deg,
                     "pmc": measured.pmc_deg,
                     "plane": measured.pmc_from_coronal_deg,
@@ -85,14 +95,17 @@ def gather(root: str):
     return curves, scans
 
 
-def figure(curves, scans, out: Path) -> None:
+def figure(curves, scans, out: Path, case: list | None = None) -> None:
     fig, axes = plt.subplots(1, 3, figsize=(12.5, 3.9))
 
     coronal = np.array([c["coronal"] for c in curves])
     pmc = np.array([c["pmc"] for c in curves])
     plane = np.array([c["plane"] for c in curves])
 
-    top = max(pmc.max(), coronal.max()) * 1.05
+    reach = [pmc.max(), coronal.max()]
+    if case:
+        reach += [max(c["pmc"] for c in case), max(c["coronal"] for c in case)]
+    top = max(reach) * 1.05
     points = axes[0].scatter(
         coronal,
         pmc,
@@ -105,11 +118,38 @@ def figure(curves, scans, out: Path) -> None:
         vmax=90,
     )
     axes[0].plot([0, top], [0, top], color="#888888", lw=1.0, ls="--")
+    if case:
+        # Drawn, never pooled: the cohort's coronal axis stops at its own
+        # maximum, and a reader needs to see that the curves further out are
+        # still above the identity line rather than take it on trust.
+        axes[0].scatter(
+            [c["coronal"] for c in case],
+            [c["pmc"] for c in case],
+            c=[abs(c["plane"]) for c in case],
+            cmap="magma_r",
+            vmin=0,
+            vmax=90,
+            marker="*",
+            s=230,
+            edgecolor="#1a1a1a",
+            linewidth=0.9,
+            label=f"{case[0]['subject']} (not in the cohort)",
+        )
+        # Framed, because an unframed legend handle in this panel is a star
+        # sitting below the identity line and reads as a counter-example.
+        axes[0].legend(
+            fontsize=7.5,
+            loc="lower right",
+            frameon=True,
+            framealpha=0.95,
+            edgecolor="#bbbbbb",
+            borderpad=0.6,
+        )
     axes[0].set_xlim(0, top)
     axes[0].set_ylim(0, top)
     axes[0].set_xlabel("coronal Cobb angle (deg)")
     axes[0].set_ylabel("angle in the plane of maximum curvature (deg)")
-    axes[0].set_title(f"a  every curve lies above the identity line (n={len(curves)})")
+    axes[0].set_title(f"a  every cohort curve lies above the identity line (n={len(curves)})")
     bar = fig.colorbar(points, ax=axes[0], fraction=0.045, pad=0.02)
     bar.set_label("|plane orientation| from coronal (deg)", fontsize=7)
     bar.ax.tick_params(labelsize=6)
@@ -157,18 +197,37 @@ def figure(curves, scans, out: Path) -> None:
         f"normal error with psi assumed zero: median {np.median(err):.2f}, "
         f"p90 {np.quantile(err, 0.9):.2f}, max {err.max():.2f}"
     )
+    if case:
+        print("\ndrawn in panel a but pooled into nothing above:")
+        for c in sorted(case, key=lambda c: -c["coronal"]):
+            print(
+                f"  {c['subject']}  {c['levels']:>8}  coronal {c['coronal']:6.2f}  "
+                f"3-D {c['pmc']:6.2f}  excess {c['pmc'] - c['coronal']:5.2f}  "
+                f"plane {abs(c['plane']):5.1f}  ratio {c['pmc'] / c['coronal']:.2f}"
+            )
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("--root", required=True)
     parser.add_argument("--out", default="paper/figures/fig3_verse.png")
+    parser.add_argument(
+        "--case-root", default=None, help="release holding the spine of section 3.7"
+    )
+    parser.add_argument("--case-subject", default=None, help="that spine, e.g. sub-verse080")
     args = parser.parse_args(argv)
+    if bool(args.case_root) != bool(args.case_subject):
+        parser.error("--case-root and --case-subject go together")
     curves, scans = gather(args.root)
     if not curves:
         print("no usable scans found")
         return 1
-    figure(curves, scans, Path(args.out))
+    case = None
+    if args.case_root:
+        case, _ = gather(args.case_root, args.case_subject)
+        if not case:
+            parser.error(f"{args.case_subject} not usable under {args.case_root}")
+    figure(curves, scans, Path(args.out), case)
     return 0
 
 

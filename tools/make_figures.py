@@ -103,7 +103,7 @@ def figure_axial_rotation(out: Path) -> None:
     axes[1].set_ylabel("coronal tilt error (deg)")
     axes[1].set_title("b  and cone-beam divergence, harmless at zero rotation, is let in")
 
-    _save(fig, out / "fig5_axial_rotation.png")
+    _save(fig, out / "fig6_axial_rotation.png")
 
 
 def figure_kyphosis(out: Path) -> None:
@@ -126,7 +126,7 @@ def figure_kyphosis(out: Path) -> None:
     ax.set_ylabel("T1-T12 sagittal angle (deg)")
     ax.set_title("kyphosis is under-read exactly where it matters")
     ax.legend(fontsize=8, frameon=False)
-    _save(fig, out / "fig6_kyphosis.png")
+    _save(fig, out / "fig7_kyphosis.png")
 
 
 def figure_uncertainty(out: Path) -> None:
@@ -199,7 +199,7 @@ def figure_uncertainty(out: Path) -> None:
     twin.spines["right"].set_visible(True)
     twin.spines["right"].set_color("#7a5b9a")
 
-    _save(fig, out / "fig7_uncertainty.png")
+    _save(fig, out / "fig8_uncertainty.png")
 
 
 def figure_landmarks(out: Path) -> None:

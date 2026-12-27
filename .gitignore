@@ -25,3 +25,15 @@ outputs/
 
 # Generated paste-ready form fields; regenerate with paper/form_fields.py
 paper/form_fields.txt
+
+# Revision working notes and the point-by-point reply letter. These quote the
+# referees' comments, which are confidential to the review, and the journal's
+# format requires them reproduced verbatim in the letter. A public repository
+# is not where they go: a previous IORN submission shipped another journal's
+# reviewer comments inside its public archive.
+paper/revision_r1/
+
+# The assembled upload package. It contains the reply letter and the
+# annotated manuscript, whose tracked changes and marginal notes carry the
+# same confidential material, so it stays out for the same reason.
+paper/submitted/
