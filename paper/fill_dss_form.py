@@ -27,7 +27,7 @@ from pathlib import Path
 import docx
 
 REPO = "https://github.com/Institute-of-One/vertebra-xray-core"
-DEFAULT_DOI = "https://doi.org/10.5281/zenodo.22893477"
+DEFAULT_DOI = "https://doi.org/10.5281/zenodo.25689944"
 
 
 def answers(doi: str) -> dict[str, str]:

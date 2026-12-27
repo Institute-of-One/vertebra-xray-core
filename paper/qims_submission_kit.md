@@ -141,8 +141,8 @@ provision-of-materials marked not applicable because no patients were involved.
 
 - Repository: <https://github.com/Institute-of-One/vertebra-xray-core> (MIT)
 - Concept DOI (all versions): <https://doi.org/10.5281/zenodo.22893477>
-- Version DOI (v0.1.0, the version this paper used):
-  <https://doi.org/10.5281/zenodo.22893478>
+- Version DOI (v0.2.0, the version this paper used):
+  <https://doi.org/10.5281/zenodo.25689944>
 
 VerSe is not redistributed. Its three required citations are references 15–17.
 

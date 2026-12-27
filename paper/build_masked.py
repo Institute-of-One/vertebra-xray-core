@@ -45,13 +45,13 @@ s = s.replace(
 
 # -- repository and archive, in both places they appear
 s = s.replace(
-    "https://github.com/Institute-of-One/vertebra-xray-core,\narchived at https://doi.org/10.5281/zenodo.22893477,",
+    "https://github.com/Institute-of-One/vertebra-xray-core,\narchived at https://doi.org/10.5281/zenodo.25689944,",
     f"{WITHHELD},\n{ARCHIVE},",
 )
 s = s.replace(
     "The software is available at https://github.com/Institute-of-One/vertebra-xray-core\n"
-    "under the MIT licence, and the version used in this study, v0.1.0, is\n"
-    "archived at https://doi.org/10.5281/zenodo.22893478.",
+    "under the MIT licence, and the version used in this study, v0.2.0, is\n"
+    "archived at https://doi.org/10.5281/zenodo.25689944.",
     "The software is available in a public repository under the MIT licence, and\n"
     "the version used in this study is archived under a DOI. Both are given on\n"
     "the title page and are withheld here for double-anonymised review.",
