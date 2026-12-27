@@ -132,9 +132,11 @@ def _table(rows: list[dict], limit: int) -> None:
         :limit
     ]:
         coronal = f"{r['coronal']:.2f}" if r["coronal"] == r["coronal"] else "-"
-        pmc = f"{r.get('pmc', float('nan')):.2f}" if r.get("pmc", float("nan")) == r.get(
-            "pmc", float("nan")
-        ) else "-"
+        pmc = (
+            f"{r.get('pmc', float('nan')):.2f}"
+            if r.get("pmc", float("nan")) == r.get("pmc", float("nan"))
+            else "-"
+        )
         print(
             f"  {r['subject']:<22} {coronal:>8} {pmc:>8} {r['levels']:>10} "
             f"{r['segments']:>4} {r['n']:>3} {r['region']:<18} {r['why']}"

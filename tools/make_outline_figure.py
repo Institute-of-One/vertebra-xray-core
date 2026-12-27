@@ -103,9 +103,7 @@ def panel_a(ax: plt.Axes) -> None:
     handles = [
         plt.Line2D([], [], color="#4a4a4a", lw=1.4, label="no axial rotation"),
         plt.Line2D([], [], color="#c1272d", lw=1.4, label="30\u00b0 axial rotation"),
-        plt.Line2D(
-            [], [], color="#777777", marker="o", ls="--", ms=5, label="material corners"
-        ),
+        plt.Line2D([], [], color="#777777", marker="o", ls="--", ms=5, label="material corners"),
         plt.Line2D(
             [],
             [],
@@ -126,7 +124,7 @@ def panel_b(ax: plt.Axes) -> None:
     corner = [alpha_corner(r) for r in rotations]
     ax.plot(psi, corner, color="#c1272d", lw=1.6, label="material corners")
     greys = ["#111111", "#555555", "#8c8c8c", "#bdbdbd"]
-    for ratio, colour in zip((1.0, 1.1, 1.2, 1.3), greys):
+    for ratio, colour in zip((1.0, 1.1, 1.2, 1.3), greys, strict=True):
         rim = EllipseRim(20.0, 20.0 / ratio)
         tilt = [rim.alpha(r) for r in rotations]
         ax.plot(psi, tilt, color=colour, lw=1.3, label=f"outline, width/depth {ratio:.1f}")

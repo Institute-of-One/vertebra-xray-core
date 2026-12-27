@@ -64,9 +64,7 @@ def beta_corner(rotation: np.ndarray) -> float:
     return float(np.degrees(np.arctan2(d[2], d[1])))
 
 
-def _tilt_from_support(
-    rotation: np.ndarray, rim: "SupportRim | EllipseRim", beam: str
-) -> float:
+def _tilt_from_support(rotation: np.ndarray, rim: SupportRim | EllipseRim, beam: str) -> float:
     """Tilt of the chord between the rim's two extremal projected points.
 
     ``beam`` is the axis the x-rays run along: ``"y"`` for the frontal view
@@ -349,9 +347,7 @@ def fit_rim(
     ellipse = _ellipse_from_support(phi, h)
     departure = _departure_percent(phi, h, ellipse)
     try:
-        rim = fit_support_rim(
-            points_xy, grow_mm=grow_mm, harmonics=harmonics, samples=samples
-        )
+        rim = fit_support_rim(points_xy, grow_mm=grow_mm, harmonics=harmonics, samples=samples)
     except ValueError:
         return ellipse, "ellipse", departure, ellipse.width_over_depth
     if rim.residual_mm > max_residual_mm:

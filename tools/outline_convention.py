@@ -288,7 +288,7 @@ def main(argv: list[str] | None = None) -> int:
         ("outline of the real rim", "outline"),
     ):
         per_vertebra = [_normal_error(r["rim"], convention, rng) for r in rows]
-        for row, value in zip(rows, per_vertebra):
+        for row, value in zip(rows, per_vertebra, strict=True):
             row[f"error_{convention}"] = float(value)
         values = np.asarray([v for v in per_vertebra if np.isfinite(v)])
         print(

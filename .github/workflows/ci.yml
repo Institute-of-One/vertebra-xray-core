@@ -56,7 +56,7 @@ jobs:
       - run: python tools/make_figures.py --out /tmp/figures
       - name: Check every phantom figure was written
         run: |
-          for f in fig1_landmarks fig2_pedicles fig4_planes fig5_axial_rotation \
-                   fig6_kyphosis fig7_uncertainty; do
+          for f in fig1_landmarks fig2_pedicles fig4_planes fig6_axial_rotation \
+                   fig7_kyphosis fig8_uncertainty; do
             test -s "/tmp/figures/$f.png" || { echo "missing $f.png"; exit 1; }
           done

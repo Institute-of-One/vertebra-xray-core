@@ -92,9 +92,7 @@ def _find_central_directory(remote: RemoteFile) -> tuple[int, int, int]:
     # ZIP64: every release above 4 GiB uses it, and the 32-bit fields are then
     # sentinels. The locator sits immediately before the EOCD.
     locator = tail.rfind(EOCD64_LOCATOR_SIG, 0, eocd)
-    if locator >= 0 and (
-        cd_offset == 0xFFFFFFFF or cd_size == 0xFFFFFFFF or count == 0xFFFF
-    ):
+    if locator >= 0 and (cd_offset == 0xFFFFFFFF or cd_size == 0xFFFFFFFF or count == 0xFFFF):
         (eocd64_offset,) = struct.unpack_from("<Q", tail, locator + 8)
         block = remote.read(eocd64_offset, 56)
         if not block.startswith(EOCD64_SIG):

@@ -164,9 +164,7 @@ def _tilt_noise(
     common = rng.normal(0.0, sigma_mm * shared, 2)
     independent = rng.normal(0.0, sigma_mm * np.sqrt(max(1.0 - shared**2, 0.0)), image.shape)
     noisy = (image + independent + common)[0] - (image + independent + common)[1]
-    return float(
-        np.degrees(np.arctan2(noisy[1], noisy[0]) - np.arctan2(clean[1], clean[0]))
-    )
+    return float(np.degrees(np.arctan2(noisy[1], noisy[0]) - np.arctan2(clean[1], clean[0])))
 
 
 def _recover_normal(
@@ -194,9 +192,11 @@ def _recover_normal(
     offsets = np.array(project_pedicle_offsets(theta, phi, psi, pedicles))
     if pedicle_error_mm:
         common = rng.normal(0.0, pedicle_error_mm * shared)
-        offsets = offsets + rng.normal(
-            0.0, pedicle_error_mm * np.sqrt(max(1.0 - shared**2, 0.0)), 2
-        ) + common
+        offsets = (
+            offsets
+            + rng.normal(0.0, pedicle_error_mm * np.sqrt(max(1.0 - shared**2, 0.0)), 2)
+            + common
+        )
     got_theta, got_phi, _ = solve_orientation_with_pedicles(
         alpha, beta, (float(offsets[0]), float(offsets[1])), pedicles
     )
@@ -219,9 +219,7 @@ def curve_sweep(resamples: int = 400, seed: int = 3) -> None:
     print("\nPhantom: error in the angle between two vertebrae's endplates")
     print("  all six landmarks per vertebra perturbed together, independently")
     print("  upper and lower vertebrae drawn over the anatomical range\n")
-    print(
-        f"  {'corner':>7} {'pedicle':>8}  {'no pedicles':>22}  {'with pedicles':>22}"
-    )
+    print(f"  {'corner':>7} {'pedicle':>8}  {'no pedicles':>22}  {'with pedicles':>22}")
     print(f"  {'mm':>7} {'mm':>8}  {'median':>10} {'p90':>10}  {'median':>10} {'p90':>10}")
 
     for corner_error, pedicle_error in (
@@ -265,15 +263,11 @@ def curve_sweep(resamples: int = 400, seed: int = 3) -> None:
             lower = (rng.uniform(-35, 35), rng.uniform(-30, 30), rng.uniform(-30, 30))
             truth = geo.angle_between(endplate_normal(*upper[:2]), endplate_normal(*lower[:2]))
             normals = [
-                _recover_normal(
-                    *pose, pedicles, 2.0, 2.0, rng, use_pedicles=True, shared=shared
-                )
+                _recover_normal(*pose, pedicles, 2.0, 2.0, rng, use_pedicles=True, shared=shared)
                 for pose in (upper, lower)
             ]
             values.append(abs(geo.angle_between(*normals) - truth))
-        print(
-            f"  {shared:7.1f}  {np.median(values):22.2f} {np.quantile(values, 0.9):10.2f}"
-        )
+        print(f"  {shared:7.1f}  {np.median(values):22.2f} {np.quantile(values, 0.9):10.2f}")
 
 
 def asymmetry_sweep(resamples: int = 400, seed: int = 4) -> None:
@@ -313,9 +307,7 @@ def asymmetry_sweep(resamples: int = 400, seed: int = 4) -> None:
                 alpha, beta, (float(rotated[0, 0]), float(rotated[1, 0])), table
             )
             values.append(
-                geo.angle_between(
-                    endplate_normal(got_theta, got_phi), endplate_normal(theta, phi)
-                )
+                geo.angle_between(endplate_normal(got_theta, got_phi), endplate_normal(theta, phi))
             )
         print(
             f"  {asymmetry:9.1f} mm  {np.median(values):7.2f} "
@@ -333,9 +325,7 @@ def asymmetry_sweep(resamples: int = 400, seed: int = 4) -> None:
                 rng.uniform(-30, 30),
                 rng.uniform(-30, 30),
             )
-            truth = PedicleGeometry(
-                table.half_separation, table.posterior_offset + offset_error
-            )
+            truth = PedicleGeometry(table.half_separation, table.posterior_offset + offset_error)
             values.append(residual_bias(theta, phi, psi, truth, table, 0.0, rng))
         print(
             f"  {offset_error:9.1f} mm  {np.median(values):7.2f} "

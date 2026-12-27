@@ -21,7 +21,6 @@ code. Pass --doi to override it when the new release is cut.
 from __future__ import annotations
 
 import argparse
-import copy
 from pathlib import Path
 
 import docx
@@ -54,8 +53,9 @@ def answers(doi: str) -> dict[str, str]:
             "Yes, the complete analytic code. Every script that produces "
             "every number, table and figure in the article is public under "
             "the MIT licence at " + REPO + ", and the version used in this "
-            "study is archived with a digital object identifier at " + doi +
-            ". No study protocol, statistical analysis plan, informed "
+            "study is archived with a digital object identifier at "
+            + doi
+            + ". No study protocol, statistical analysis plan, informed "
             "consent form or clinical study report exists: this study "
             "enrolled no participants and generated no new human data. It "
             "re-analyses a public collection and synthetic phantoms, which "

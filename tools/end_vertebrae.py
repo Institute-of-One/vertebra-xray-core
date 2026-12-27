@@ -201,8 +201,12 @@ def report(rows: list[dict]) -> None:
     print(f"  coincides with an end vertebra      {ends:4d} of {n}")
     rot = np.array([r["neutral_rotation_deg"] for r in rows])
     apex = np.array([r["apex_rotation_deg"] for r in rows])
-    print(f"  its axial rotation, deg: median {np.median(rot):.2f}, p90 {np.percentile(rot, 90):.2f}")
-    print(f"  apical axial rotation, deg: median {np.median(apex):.2f}, p90 {np.percentile(apex, 90):.2f}")
+    print(
+        f"  its axial rotation, deg: median {np.median(rot):.2f}, p90 {np.percentile(rot, 90):.2f}"
+    )
+    print(
+        f"  apical axial rotation, deg: median {np.median(apex):.2f}, p90 {np.percentile(apex, 90):.2f}"
+    )
 
 
 def main(argv: list[str] | None = None) -> int:
