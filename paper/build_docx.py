@@ -105,6 +105,25 @@ def _keep_caption_with_table(document) -> int:
     return bound
 
 
+def _keep_closing_whole(document, marker: str = "Yours sincerely") -> int:
+    """Stop Word breaking a letter between its closing and its signature.
+
+    Everything from the closing salutation to the end gets keepNext and
+    keepLines, so the block moves to the next page as one piece instead of
+    leaving the name stranded on a page of its own.
+    """
+    paragraphs = document.paragraphs
+    start = next(
+        (i for i, p in enumerate(paragraphs) if p.text.strip().startswith(marker)),
+        None,
+    )
+    if start is None:
+        return 0
+    for paragraph in paragraphs[start:]:
+        _keep_with_next(paragraph._p)
+    return len(paragraphs) - start
+
+
 def tidy_layout(path: Path) -> tuple[int, int]:
     """Apply the layout rules pandoc does not know about, in place."""
     document = docx.Document(str(path))
@@ -112,6 +131,7 @@ def tidy_layout(path: Path) -> tuple[int, int]:
         _no_fixed_widths(table)
         _keep_rows_whole(table)
     bound = _keep_caption_with_table(document)
+    bound += _keep_closing_whole(document)
     document.save(str(path))
     return len(document.tables), bound
 
