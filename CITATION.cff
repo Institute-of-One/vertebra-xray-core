@@ -44,9 +44,11 @@ identifiers:
   - type: doi
     value: 10.5281/zenodo.25689944
     description: >-
-      Version DOI for v0.2.0, the release used in revision 1 of the IORN-014
-      paper (QIMS-2026-2623).
+      Version DOI for v0.2.0. Which release a given manuscript used is stated
+      in that manuscript, not here: a tag cannot name the DOI it has not been
+      given yet, so a sentence here saying "the release used in the paper"
+      goes stale inside the archive the moment the next tag is cut.
   - type: doi
     value: 10.5281/zenodo.22893478
-    description: Version DOI for v0.1.0, the release first submitted.
+    description: Version DOI for v0.1.0.
 # TODO: add the paper's DOI under preferred-citation once it is accepted.
